@@ -1,2 +1,2 @@
-# My-texmux-project
-trying to learn web development
+# Daily-newspage
+Animated newspage
