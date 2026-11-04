@@ -1,1 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📰 Daily Pulse — Your News</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            color: white;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #f7931a, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .date {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .featured {
+            background: linear-gradient(135deg, rgba(247,147,26,0.15), rgba(30,41,59,0.9));
+            border: 1px solid rgba(247,147,26,0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .featured:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(247,147,26,0.15);
+        }
+
+        .category {
+            display: inline-block;
+            background: #f7931a;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .featured h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .featured p {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, #f7931a, transparent);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(247,147,26,0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            height: 180px;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-category {
+            font-size: 11px;
+            color: #f7931a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .card-content h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card-content p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .time {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #f7931a, #ffb347);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(247,147,26,0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .news-grid { grid-template-columns: 1fr; }
+            .featured h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">📰 Daily Pulse</div>
+            <div class="date" id="currentDate"></div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="featured" id="featuredArticle">
+            <span class="category">🔥 Featured</span>
+            <h2>Building the Future: How Technology Is Transforming West Africa</h2>
+            <p>From digital payments to renewable energy, discover how innovation is reshaping communities across the region.</p>
+            <div class="author">✍️ Community News Team • 5 min read</div>
+        </div>
+
+        <h2 class="section-title">📌 Latest Updates</h2>
+        
+        <div class="news-grid">
+            <div class="news-card" id="card1">
+                <div class="card-image">💰</div>
+                <div class="card-content">
+                    <div class="card-category">Business</div>
+                    <h3>Understanding Your First Steps Into Smart Investing</h3>
+                    <p>Simple guide to growing what you have, one step at a time.</p>
+                    <span class="time">2 hours ago</span>
+                </div>
+            </div>
+
+            <div class="news-card" id="card2">
+                <div class="card-image">🌍</div>
+                <div class="card-content">
+                    <div class="card-category">Community</div>
+                    <h3>Local Youth Launch Eco-Friendly Project</h3>
+                    <p>Young leaders in Lomé turn waste into opportunity and income.</p>
+                    <span class="time">4 hours ago</span>
+                </div>
+            </div>
+
+            <div class="news-card" id="card3">
+                <div class="card-image">💡</div>
+                <div class="card-content">
+                    <div class="card-category">Tech</div>
+                    <h3>5 Free Tools Every Student Should Know About</h3>
+                    <p>Boost your productivity without spending a single franc.</p>
+                    <span class="time">6 hours ago</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more">
+            <button class="btn" id="loadMoreBtn">📂 Load More Articles</button>
+        </div>
+    </div>
+
+    <footer>
+        ✨ Daily Pulse • Built with HTML + CSS + JavaScript
+        <br>© 2026 — All rights reserved
+    </footer>
+
+    <script>
+        // Wait until the page is FULLY loaded before running
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Page loaded — JavaScript active!');
+
+            // 1. Show today's date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            document.getElementById('currentDate').textContent = today;
+
+            // 2. Featured article click
+            document.getElementById('featuredArticle').addEventListener('click', function() {
+                alert('📰 Opening featured article...');
+            });
+
+            // 3. News card clicks
+            document.getElementById('card1').addEventListener('click', function() {
+                alert('💰 Opening: Smart Investing Guide');
+            });
+            document.getElementById('card2').addEventListener('click', function() {
+                alert('🌍 Opening: Eco-Friendly Project');
+            });
+            document.getElementById('card3').addEventListener('click', function() {
+                alert('💡 Opening: Free Tools Guide');
+            });
+
+            // 4. Load more button
+            document.getElementById('loadMoreBtn').addEventListener('click', function() {
+                alert('📄 Loading more articles...');
+            });
+        });
+    </script>
+</body>
+</html>
 
